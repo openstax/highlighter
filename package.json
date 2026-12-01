@@ -1,6 +1,6 @@
 {
   "name": "@openstax/highlighter",
-  "version": "1.17.3",
+  "version": "1.18.0",
   "main": "dist/index.js",
   "license": "MIT",
   "files": [
@@ -40,7 +40,7 @@
     "ts-loader": "^5.2.1",
     "tslint": "^5.11.0",
     "tslint-loader": "^3.6.0",
-    "typescript": "~3.5",
+    "typescript": "^4",
     "typescript-babel-jest": "^1.0.5"
   },
   "resolutions": {
@@ -69,7 +69,7 @@
     ]
   },
   "dependencies": {
-    "@openstax/highlights-client": "0.2.3",
+    "@openstax/highlights-client": "0.3.0",
     "change-case": "^4.0.0",
     "lodash": "^4.18.1",
     "serialize-selection": "^1.1.1",
