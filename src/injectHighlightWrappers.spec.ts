@@ -521,9 +521,9 @@ describe('screen reader spans', () => {
       expect(start.getAttribute('aria-label')).toBe('Start of highlight');
     });
 
-    describe('when the start span gets focus', () => {
-      // A screen reader speaks the focused span's name each time it changes, so count the writes
-      const focusStart = (highlightIsAlreadySelected: boolean) => {
+    describe('when the highlight gets its focused styles', () => {
+      // A screen reader speaks the focused span's name each time it is written, so count the writes
+      const addFocusedStyles = (highlightIsAlreadySelected: boolean) => {
         const { highlight, spans } = highlightText({ tabbable: true });
         const [start] = Array.from(spans);
 
@@ -534,7 +534,7 @@ describe('screen reader spans', () => {
         const textSpy = jest.spyOn(Node.prototype, 'textContent', 'set');
         const attributeSpy = jest.spyOn(Element.prototype, 'setAttribute');
 
-        start.dispatchEvent(new Event('focusin', { bubbles: true }));
+        highlight.addFocusedStyles();
 
         const textWrites = (textSpy.mock.instances as any[]).filter((instance) => instance === start).length;
         const labelWrites = attributeSpy.mock.calls
@@ -548,7 +548,7 @@ describe('screen reader spans', () => {
       };
 
       it('writes the name once when the highlight was not selected', () => {
-        const { labelWrites, start, textWrites } = focusStart(false);
+        const { labelWrites, start, textWrites } = addFocusedStyles(false);
 
         expect(textWrites).toBe(1);
         expect(labelWrites).toBe(1);
@@ -557,7 +557,7 @@ describe('screen reader spans', () => {
       });
 
       it('does not write the name when the highlight is already selected', () => {
-        const { labelWrites, start, textWrites } = focusStart(true);
+        const { labelWrites, start, textWrites } = addFocusedStyles(true);
 
         expect(textWrites).toBe(0);
         expect(labelWrites).toBe(0);

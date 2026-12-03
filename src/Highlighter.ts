@@ -43,7 +43,7 @@ export default class Highlighter {
     this.options = {
       className: 'highlight',
       onFocusIn: (highlight) => {
-        this.clearFocusedStyles(highlight);
+        this.clearFocusedStyles();
         highlight.addFocusedStyles();
       },
       onFocusOut: () => {
